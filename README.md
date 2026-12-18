@@ -110,17 +110,13 @@ Includes evaluation metrics such as:
 
 ## 🖥️ Application Preview
 
-### Chest X-Ray Analysis
-
-![Application Examples](docs/examples.png)
-
 ### Model Reliability
 
-![Reliability Diagram](docs/reliability.png)
+![Application Screenshot](Captures/2.png)
 
 ### Selective Prediction Coverage
 
-![Coverage Analysis](docs/coverage.png)
+![Application Screenshot](Captures/3.png)
 
 ---
 

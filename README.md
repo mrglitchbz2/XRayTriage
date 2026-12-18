@@ -251,13 +251,13 @@ You can use the application in two ways:
 #### Step 1: Clone the Repository
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/YOUR_REPOSITORY.git
+git clone https://github.com/mrglitchbz2/XRayTriage
 ```
 
 Navigate into the project directory:
 
 ```bash
-cd YOUR_REPOSITORY
+cd XRayTriage
 ```
 
 #### Step 2: Create a Virtual Environment

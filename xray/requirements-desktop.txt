@@ -1,0 +1,6 @@
+# Add-on dependencies for the optional native desktop GUI and Windows packaging.
+numpy>=1.26,<3
+pillow>=10
+onnxruntime==1.31.1
+reportlab>=4.0,<5
+pyinstaller>=6.0,<7

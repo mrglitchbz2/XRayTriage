@@ -1,0 +1,261 @@
+{
+  "protocol": "Score the saved validation and test logits. NumPy only; no model is loaded.\n\nProtocol (fixed before any test number was looked at):\n- Every candidate gets its own temperature, fitted on validation NLL.\n- The shipped model is scored on the logits of the exported ONNX file, i.e. exactly what the app serves.\n- The triage band is set in advance: answer \"likely normal\" at p <= 0.20, \"likely pneumonia\" at p >= 0.80,\n  otherwise \"unsure, refer\". Nothing about the band is tuned.\n- The high-sensitivity operating point (90% specificity) is chosen on validation and then applied to test.\n- 95% intervals are percentile bootstraps over test images (2,000 resamples).",
+  "band": [
+    0.2,
+    0.8
+  ],
+  "candidates": {
+    "finetune_s0": {
+      "temperature": 2.892092920921716,
+      "val": {
+        "auroc": 0.9757898743814237,
+        "accuracy": 0.64453125,
+        "sensitivity": 0.5081081081081081,
+        "specificity": 1.0,
+        "f1": 0.6738351254480287,
+        "ece": 0.362245288947715,
+        "brier": 0.21317013758819708,
+        "nll": 0.6074933145940447,
+        "confusion": {
+          "tp": 94,
+          "fp": 0,
+          "tn": 71,
+          "fn": 91
+        }
+      },
+      "test": {
+        "auroc": 0.9692513368983957,
+        "accuracy": 0.765625,
+        "sensitivity": 0.6168831168831169,
+        "specificity": 0.9901960784313726,
+        "f1": 0.76,
+        "ece": 0.296043401456694,
+        "brier": 0.1699524612453388,
+        "nll": 0.5179234105236642,
+        "confusion": {
+          "tp": 95,
+          "fp": 1,
+          "tn": 101,
+          "fn": 59
+        }
+      }
+    },
+    "frozen_lr": {
+      "temperature": 1.301348604970313,
+      "val": {
+        "auroc": 0.9886562618956986,
+        "accuracy": 0.95703125,
+        "sensitivity": 0.9783783783783784,
+        "specificity": 0.9014084507042254,
+        "f1": 0.9705093833780161,
+        "ece": 0.02206695640701071,
+        "brier": 0.03547767831126822,
+        "nll": 0.12394501515428477,
+        "confusion": {
+          "tp": 181,
+          "fp": 7,
+          "tn": 64,
+          "fn": 4
+        }
+      },
+      "test": {
+        "auroc": 0.9763177998472116,
+        "accuracy": 0.88671875,
+        "sensitivity": 0.987012987012987,
+        "specificity": 0.7352941176470589,
+        "f1": 0.912912912912913,
+        "ece": 0.11132883436885685,
+        "brier": 0.09148623292045957,
+        "nll": 0.30916811191400306,
+        "confusion": {
+          "tp": 152,
+          "fp": 27,
+          "tn": 75,
+          "fn": 2
+        }
+      }
+    },
+    "onnx": {
+      "temperature": 2.892094068695663,
+      "val": {
+        "auroc": 0.9757898743814237,
+        "accuracy": 0.64453125,
+        "sensitivity": 0.5081081081081081,
+        "specificity": 1.0,
+        "f1": 0.6738351254480287,
+        "ece": 0.36224528239823667,
+        "brier": 0.21317014927846228,
+        "nll": 0.6074933475466221,
+        "confusion": {
+          "tp": 94,
+          "fp": 0,
+          "tn": 71,
+          "fn": 91
+        }
+      },
+      "test": {
+        "auroc": 0.9692513368983957,
+        "accuracy": 0.765625,
+        "sensitivity": 0.6168831168831169,
+        "specificity": 0.9901960784313726,
+        "f1": 0.76,
+        "ece": 0.29604338990924856,
+        "brier": 0.16995243313591893,
+        "nll": 0.5179233452751841,
+        "confusion": {
+          "tp": 95,
+          "fp": 1,
+          "tn": 101,
+          "fn": 59
+        }
+      }
+    }
+  },
+  "test": {
+    "n": 256,
+    "pneumonia_share": 0.6015625,
+    "majority_class_accuracy": 0.6015625,
+    "shipped": {
+      "auroc": 0.9692513368983957,
+      "accuracy": 0.765625,
+      "sensitivity": 0.6168831168831169,
+      "specificity": 0.9901960784313726,
+      "f1": 0.76,
+      "ece": 0.29604338990924856,
+      "brier": 0.16995243313591893,
+      "nll": 0.5179233452751841,
+      "confusion": {
+        "tp": 95,
+        "fp": 1,
+        "tn": 101,
+        "fn": 59
+      },
+      "uncalibrated": {
+        "ece": 0.23743785398679318,
+        "brier": 0.15274169859947845,
+        "nll": 0.4629891998044866
+      },
+      "temperature": 2.892094068695663,
+      "ci95": {
+        "auroc": [
+          0.9484347725057379,
+          0.9860151769448968
+        ],
+        "accuracy": [
+          0.7109375,
+          0.81640625
+        ],
+        "ece": [
+          0.26383338281005947,
+          0.3302602475697296
+        ],
+        "brier": [
+          0.1559098734791223,
+          0.1839940821427132
+        ],
+        "coverage": [
+          0.08984375,
+          0.171875
+        ],
+        "selective_accuracy": [
+          0.8928571428571429,
+          1.0
+        ]
+      }
+    },
+    "triage": {
+      "coverage": 0.12890625,
+      "answered": 33,
+      "referred": 223,
+      "selective_accuracy": 0.9696969696969697,
+      "answered_normal": 33,
+      "answered_pneumonia": 0,
+      "missed_pneumonia": 1,
+      "false_alarm": 0,
+      "accuracy_on_referred": 0.7354260089686099
+    },
+    "high_sensitivity_point": {
+      "threshold_from_val": 0.2848276319171993,
+      "sensitivity": 0.9805194805194806,
+      "specificity": 0.7156862745098039,
+      "target_specificity_on_val": 0.9
+    },
+    "seed_spread_auroc": {
+      "seeds": [
+        "finetune_s0"
+      ],
+      "values": [
+        0.9692513368983957
+      ],
+      "mean": 0.9692513368983957,
+      "sd": 0.0
+    }
+  },
+  "val": {
+    "n": 256,
+    "pneumonia_share": 0.72265625,
+    "shipped": {
+      "auroc": 0.9757898743814237,
+      "accuracy": 0.64453125,
+      "sensitivity": 0.5081081081081081,
+      "specificity": 1.0,
+      "f1": 0.6738351254480287,
+      "ece": 0.36224528239823667,
+      "brier": 0.21317014927846228,
+      "nll": 0.6074933475466221,
+      "confusion": {
+        "tp": 94,
+        "fp": 0,
+        "tn": 71,
+        "fn": 91
+      }
+    },
+    "triage": {
+      "coverage": 0.1953125,
+      "answered": 50,
+      "referred": 206,
+      "selective_accuracy": 0.96,
+      "answered_normal": 50,
+      "answered_pneumonia": 0,
+      "missed_pneumonia": 2,
+      "false_alarm": 0,
+      "accuracy_on_referred": 0.5679611650485437
+    }
+  },
+  "shipped_name": "finetune_s0",
+  "onnx": {
+    "exporter": "torchscript",
+    "max_abs_logit_diff": 1.7881393432617188e-05,
+    "max_abs_cam_diff": 5.125999450683594e-05,
+    "same_side_of_zero": 1.0,
+    "cpu_latency_ms_median": 35.22274950000792,
+    "cpu_latency_ms_p90": 50.90706099997533,
+    "onnxruntime": "1.31.1"
+  },
+  "training": {
+    "frozen_lr": {
+      "lambda": 0.01,
+      "val_nll": 0.129770869006285,
+      "val_nll_scaled": 0.12394501515428474,
+      "val_auroc": 0.9886562618956986
+    },
+    "finetune_s0": {
+      "best_epoch": 1,
+      "val_nll": 0.7442718553096366,
+      "val_nll_scaled": 0.6074933145940447,
+      "val_auroc": 0.9757898743814237,
+      "train_seconds": 79.62443280220032
+    }
+  },
+  "headline": {
+    "test_n": 256,
+    "coverage": 0.12890625,
+    "selective_accuracy": 0.9696969696969697,
+    "referred": 223,
+    "missed_pneumonia": 1,
+    "answered_normal": 33,
+    "false_alarm": 0,
+    "pneumonia_n": 154,
+    "normal_n": 102
+  }
+}

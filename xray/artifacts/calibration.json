@@ -1,0 +1,7 @@
+{
+  "temperature": 2.892094068695663,
+  "band_lo": 0.2,
+  "band_hi": 0.8,
+  "high_sensitivity_threshold": 0.2848276319171993,
+  "model": "finetune_s0"
+}

@@ -114,6 +114,9 @@ Includes evaluation metrics such as:
 
 ![Application Screenshot](Captures/2.png)
 
+![Application Screenshot](Captures/4.png)
+
+![Application Screenshot](Captures/5.png)
 ### Selective Prediction Coverage
 
 ![Application Screenshot](Captures/3.png)
